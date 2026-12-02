@@ -32,7 +32,7 @@ spec:
           imagePullPolicy: {{ .Values.envoy.image.pullPolicy | quote }}
           args:
             - -c /etc/envoy/envoy.yaml
-            - --log-level debug
+            - --log-level {{ default "info" .Values.envoy.logLevel }}
           ports:
             - containerPort: 1883
               protocol: TCP

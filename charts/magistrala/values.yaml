@@ -43,6 +43,10 @@ envoy:
     pullPolicy: "IfNotPresent"
     repository: "envoyproxy/envoy"
     tag: "v1.31-latest"
+  # -- Envoy log level: trace, debug, info, warning, error, critical or off.
+  # Independent of defaults.logLevel. debug logs every HTTP/2 frame and can
+  # produce several GB of logs a day on a busy deployment.
+  logLevel: "info"
 
 jaeger:
   fullnameOverride: magistrala-jaeger
@@ -192,6 +196,9 @@ spicedb:
     repository: authzed/spicedb
     tag: v1.39.1
     # pullPolicy: "IfNotPresent"
+  # -- SpiceDB log level: trace, debug, info, warn, error, fatal or panic.
+  # Independent of defaults.logLevel.
+  logLevel: "info"
   grpc:
     presharedKey: "helloworld"
     port: 50051
