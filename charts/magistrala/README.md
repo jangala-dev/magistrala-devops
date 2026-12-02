@@ -87,6 +87,7 @@ Magistrala IoT Platform
 | envoy.image.pullPolicy | string | `"IfNotPresent"` |  |
 | envoy.image.repository | string | `"envoyproxy/envoy"` |  |
 | envoy.image.tag | string | `"v1.31-latest"` |  |
+| envoy.logLevel | string | `"info"` | Envoy log level: trace, debug, info, warning, error, critical or off. Independent of defaults.logLevel. debug logs every HTTP/2 frame and can produce several GB of logs a day on a busy deployment. |
 | ingress.annotations | object | `{}` |  |
 | ingress.enabled | bool | `true` |  |
 | ingress.labels | object | `{}` |  |
@@ -258,6 +259,7 @@ Magistrala IoT Platform
 | spicedb.image.pullSecrets | object | `{}` |  |
 | spicedb.image.repository | string | `"authzed/spicedb"` |  |
 | spicedb.image.tag | string | `"latest"` |  |
+| spicedb.logLevel | string | `"info"` | SpiceDB log level: trace, debug, info, warn, error, fatal or panic. Independent of defaults.logLevel. |
 | spicedb.metrics.enabled | bool | `true` |  |
 | spicedb.metrics.port | int | `9090` |  |
 | spicedb.nodeSelector | object | `{}` |  |

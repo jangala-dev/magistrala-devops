@@ -41,7 +41,7 @@ spec:
             - --grpc-enabled=true
             - --grpc-preshared-key={{ required "'spicedb.grpc.presharedKey' is required" .Values.spicedb.grpc.presharedKey }}
             - --grpc-addr=:{{  required "'spicedb.grpc.port' is required" .Values.spicedb.grpc.port }}
-            - --log-level=trace
+            - --log-level={{ default "info" .Values.spicedb.logLevel }}
             - --datastore-engine={{  include "validateSpiceDBDatastoreEngine"  .Values.spicedb.datastore.engine }}
             {{- if eq .Values.spicedb.datastore.engine "postgres" }}
             - --datastore-conn-uri=postgres://{{ .Values.postgresqlspicedb.username }}:{{ .Values.postgresqlspicedb.password }}@{{ $databaseHost }}:{{ .Values.postgresqlspicedb.port }}/{{ .Values.postgresqlspicedb.database }}
